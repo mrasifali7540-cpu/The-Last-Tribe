@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#131313",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-container-highest": "#353534",
+                    "on-error": "#690005",
+                    "on-secondary": "#422a26",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-container": "#4e3700",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#e9c176",
+                    "on-secondary-fixed-variant": "#5b403c",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-tertiary": "#313030",
+                    "background": "#131313",
+                    "secondary-fixed-dim": "#e3beb8",
+                    "primary-fixed": "#ffdea5",
+                    "outline-variant": "#4e4639",
+                    "primary": "#e9c176",
+                    "surface-variant": "#353534",
+                    "primary-container": "#c5a059",
+                    "secondary-container": "#5b403c",
+                    "on-secondary-container": "#d1ada7",
+                    "on-primary-fixed-variant": "#5d4201",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#3b3b3b",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "tertiary": "#c8c6c5",
+                    "outline": "#9a8f80",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#ffdad4",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#e3beb8",
+                    "on-secondary-fixed": "#2b1613",
+                    "surface-tint": "#e9c176",
+                    "surface-bright": "#393939",
+                    "surface": "#131313",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "on-surface-variant": "#d1c5b4",
+                    "inverse-primary": "#775a19",
+                    "on-primary": "#412d00",
+                    "tertiary-container": "#a7a5a5",
+                    "on-primary-fixed": "#261900",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container": "#201f1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "0px"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .tribal-mask {
+            mask-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20L20 0ZM20 10L30 20L20 30L10 20L20 10Z' fill='%23000' fill-rule='evenodd'/%3E%3C/svg%3E");
+            mask-repeat: repeat;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #e9c176; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(0,0,0,0.06)] flex justify-between items-center px-8 py-6">
+<div class="text-2xl font-bold tracking-tighter text-[#e9c176] font-headline">The Last Tribe</div>
+<div class="hidden md:flex gap-10 font-['Noto_Serif'] uppercase tracking-widest text-sm">
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="index.html">Home</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="menu.html">Menu</a>
+<a class="text-[#e9c176] relative after:content-[''] after:absolute after:-top-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#e9c176] after:rounded-full" href="about.html">About</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="reservations.html">Reservations</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="order_online.html">Order Online</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-headline uppercase tracking-widest text-xs font-bold hover:bg-primary-container transition-all duration-300 active:scale-95" onclick="window.location.href='reservations.html'">Book a Table</button>
+</nav>
+<main class="pt-24">
+<!-- Hero Section: The Vision -->
+<section class="relative h-[921px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="cinematic wide shot of a dark moody high-end restaurant interior with golden lighting and ethnic tribal artifacts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4mwLTX2-SDL0oBWGcLwM9JLx2kDgjKW4SPhGw7PyfenCbmWcZYLOX4gU-fivBnnn5h_5Bchj1w-G3EpsvElBxpyT6LQLMiKkWGBELZhv7U9NoxTVuhhgsyFk17NqO48bD-h1pg-o-Z9N4zdZMFwAKfUa1ykoYUDrDEZVGj1jv6AS-Op9RiuW3Yeg6hSHp98q3pqPVayCkxcFpYuW4nYInMZPBon6DkvISmfMo5gv0YldH9kY6DvONZyqIJPvBKv6d5EEmvfQly1UE"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 w-full">
+<p class="text-primary font-label uppercase tracking-[0.3em] text-sm mb-4">Our Legacy</p>
+<h1 class="font-headline text-7xl md:text-9xl leading-none tracking-tighter max-w-4xl">
+                    Beyond the <span class="text-primary italic">Frontier</span>
+</h1>
+<div class="mt-12 max-w-xl h-px bg-outline-variant/30"></div>
+</div>
+</section>
+<!-- Story Section: Tribal Roots -->
+<section class="py-32 bg-surface overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-5 relative">
+<div class="absolute -top-12 -left-12 w-48 h-48 tribal-mask bg-primary/5 opacity-40"></div>
+<img class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl" data-alt="close-up of traditional tribal cooking methods over an open fire with rustic clay pots and glowing embers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcTn9M9S6KYBH2I4vE8T_0gUCyVfP-mLmpyQBE0rNb-vvtqRYQ8s1w7TQW_jvDzp4RySAIs8j1Of3YB9d99IxEB-PJhKeLxaXTHyHuO_DyRBieLtKE8la87RKMplWXVflBUO_6On8KjdbbN1kZSxa8JceS_TYHeYqjjf7WivWJDx355iEZ8sjx4FIZHoNsvCifJJs19gUgSLXWmXfJkJKdVEw-MWdtoi8q1ofZoXY74jPKUQ4cPaUjAfkUbVoHqY68MqWpKJ06VQY4"/>
+<div class="absolute -bottom-8 -right-8 bg-surface-container-high p-8 hidden md:block">
+<p class="font-headline text-3xl text-primary leading-tight">Authentic<br/>Ancestry</p>
+</div>
+</div>
+<div class="lg:col-span-7 lg:pl-12">
+<h2 class="font-headline text-5xl mb-8 leading-tight">A narrative carved in <span class="text-primary">tradition</span>.</h2>
+<div class="space-y-6 text-on-surface-variant font-body text-lg leading-relaxed max-w-2xl">
+<p>The Last Tribe was born from a singular mission: to preserve the fading culinary echoes of the frontier. Our roots trace back to the nomadic clans where recipes weren't written, but whispered from one generation to the next around a communal fire.</p>
+<p>We do not just serve food; we serve stories. Each spice blend is a geography lesson, each slow-cooked cut of meat a tribute to the patience of our ancestors. Our kitchen is a monolith dedicated to the raw, unrefined luxury of the tribe.</p>
+</div>
+<div class="mt-12 flex items-center gap-4">
+<span class="w-12 h-px bg-primary"></span>
+<p class="font-label uppercase tracking-widest text-xs text-primary">Est. 1984</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chef Section: The Masters -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div>
+<p class="text-primary font-label uppercase tracking-[0.3em] text-sm mb-4">The Custodians</p>
+<h2 class="font-headline text-6xl">Master <span class="italic text-primary-container">Chefs</span></h2>
+</div>
+<p class="max-w-sm text-on-surface-variant text-right">Crafting the bridge between historical authenticity and modern culinary excellence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/10">
+<div class="group bg-surface py-20 px-12 hover:bg-surface-container-high transition-colors duration-500">
+<div class="relative mb-10 overflow-hidden aspect-[4/5]">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110" data-alt="portrait of a senior master chef with weathered features and focused expression wearing traditional black uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaTLZQRpa_cX2vA_0MUefimYH4MXBNhOpxIWUTy5YXjGcZ8CBVPDAnfLLmHbWJ1-jP9xxfaEezfTLS3lS4FOhFDnRZZs6CkhgSThqIufZWmLwl06UkTwU4ykn5-EyNoFx0vBJ1y0M7G6M8YwJA8jnn9tXtjlS-s6vMsAsr_5ZPbWokRFziK9x7JNK3cr-Sgjp7b_HBUC1SoeNmX97t4PF633R2Za3tewWkL2wgcvkDfYT_xFVq8djfa8toQxgPQ4wJLlZG4B-21yHZ"/>
+</div>
+<h3 class="font-headline text-3xl mb-2">Chef Elias Khan</h3>
+<p class="text-primary font-label uppercase tracking-widest text-xs mb-6">Head of Heritage Recipes</p>
+<p class="text-on-surface-variant leading-relaxed italic">"The heat of the fire must match the heat of the spirit. We cook as our grandfathers did—with patience and absolute respect for the ingredient."</p>
+</div>
+<div class="group bg-surface py-20 px-12 hover:bg-surface-container-high transition-colors duration-500">
+<div class="relative mb-10 overflow-hidden aspect-[4/5]">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110" data-alt="mid-shot of a talented female chef examining aromatic tribal spices on a dark rustic table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-gC9eDaATygxFkKCqfoAkGyDWHJBaY7spzwOIL1o-Dsr3n8jMkEw1j2_tA4LGrQjQdLnyyuT_x77AgEWDID7h5paCVxtYudU5xbQrkANQdsTJFWGyy-YxsUkJTJUposBYYzHrki2aHwKYjpDktcgzNu5mTFK6G7-Jjgi-YU3nYYYiANyhQyeFHj8S-h0nkee_IbQW5Zk6rIWnLoIOEBI6W6TIVtdn6pG5hvWvtrrnrq_WkMbPOry3CkK5kIgV5d5PtK25afJlJdaV"/>
+</div>
+<h3 class="font-headline text-3xl mb-2">Chef Zara Shah</h3>
+<p class="text-primary font-label uppercase tracking-widest text-xs mb-6">Master of Spices</p>
+<p class="text-on-surface-variant leading-relaxed italic">"Spices are the vocabulary of our tribe. My role is to ensure that every dish speaks clearly of our home in the frontier mountains."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Ambience Gallery: Cinematic Masonry -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-8 mb-16 text-center">
+<h2 class="font-headline text-5xl mb-4">The <span class="text-primary">Environment</span></h2>
+<p class="font-label uppercase tracking-[0.2em] text-xs text-on-surface-variant">A Sanctuary of Stone and Gold</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-4 auto-rows-[250px] md:auto-rows-[350px]">
+<div class="md:col-span-8 md:row-span-2 overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="luxury restaurant dining area with architectural stone pillars dark wood textures and warm ambient spotlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3TcvNl_L2fb2vbGnZHp7nJeAwJ1Gcm999WD4tcv1DEjcdTrTzILFHnOTAujU4ZcVuzHritAtwxTzY2SH8_NHee6USw8YKpk5JuBGUNFhNJO5yf3wvuScBIpJKeWRIdm09leoZEuoq0f0wKxLDtMw7HgtfEqwsOLR0PP8wCZP3xa459XLGRQHMu238IXNpIIDTWup1Ad_6qypP_1Le107zZ02RQ2LG4EBfOlM97nKADwPJpEloBJq4TuD93-0PDaPSP8JeWI9oixOQ"/>
+</div>
+<div class="md:col-span-4 overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="close up of premium golden table settings on dark stone surface with candlelight reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZvbnqUznEH5CznYpm1dQ-OZ0TUFxAw0VJcy7gIBlUREGA3a1eeiDZqE8IIiyCGbXEzC2KAB8BmpAfYL3HoOt4LaRplQM-R7avkh_VeAgbG_6dmBsbgGXMbcnWjlJaYl6tXzmsvSFPXJnidw6SzlW37whsKdsW-aOgzZpczX2X6Y6pQKU6POBFEV_xi5esfpnBJKnfJyppaIy26krcUwx5raaOF4No5l5Xv0PW8xUb6ZOFOKFF4ZOiX3mzHLp5fNiqFuERyr_5yecy"/>
+</div>
+<div class="md:col-span-4 overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="wide cinematic shot of an elegant bar area in a dark restaurant featuring backlit golden bottles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfkxs5-nMxMS3HcoSw3MdnYSYikD4kfo4UQiMS2X5BkcyWZcxjnFUJpvEn9tENyeKNaGDL2TV0a7TGysRVYqxwe0BGtwHRMkfqMg3kyOyoWuDYidVfIooOglA8WmT5rl7QiFdGM7UT1byDRzdfrHMKPUn0XSTCLNGVaib80ry6cPSX4Ju8wUFxL4p6QNX-BeS-onb-eGpipaEWNaTUyOEwHeoxrpopMJbRuXWYzKUVy4ugtsIIYdy-9kHfqs5LA3llvhbt7IkAu80H"/>
+</div>
+<div class="md:col-span-4 md:row-span-2 overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="ornate tribal patterns carved into dark stone walls with dramatic side lighting and shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrY_u7GuO4kSczQF4Sfz0ShAV9--4H49CaMZ4PXiHAv33rzM4S7fI_oOfQYAjX3eKwHP-9EH8rr_Ea7ea396OzZY8VpI-84k4d7WFgqkl5pGNTf5MCSijtEYYBUbgVgRoTsI3xhOkJznVZWBEaimVMI4B2LfGd3BlWC9m5Xeumowo6VdSnNgu5vevyYOBllaQXh6k9-wGE-s8HYGrRzuk0oX2mI6-HC1gFH58bDaAYg61ZN99HKZ4oPh85Kby8z-qV6L54gpcRIgdw"/>
+</div>
+<div class="md:col-span-8 overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="authentic tribal artifacts and decor items displayed in a high-end luxury restaurant shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiMABqs2l6av8R-PoU00Bo2CBzHszf70geKK0TP1wwxz3odSVH8saj6QwQ9z0sHK1Me6iIDCd1UyEFJ8kwEUhr1iRch3iU3Pux-pYFFhn0RndifF8cFvSJOTs_ycYm0ADybR2piVY5YYryRubki_DDKeQnPlzNgZHUvlf6DnBxHtJNkMPykYkt5rlLzoQ_IiT9KZgGqtxWAw7lTS0hi6HatNUZLV7an5QlgsZUgLXHVcSM7rZMI2fB_KZ2jDJV7X_zozaav-0XYlos"/>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-40 bg-surface-container-low text-center relative overflow-hidden">
+<div class="absolute inset-0 tribal-mask bg-primary/5 pointer-events-none"></div>
+<div class="relative z-10 px-8">
+<h2 class="font-headline text-5xl md:text-7xl mb-8">Join the <span class="italic">Tribe</span> tonight.</h2>
+<button class="bg-primary text-on-primary px-12 py-5 font-headline uppercase tracking-widest text-sm font-bold hover:bg-primary-container transition-all duration-300">
+                    Reserve Your Seat
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] w-full border-t border-[#e9c176]/10 grid grid-cols-1 md:grid-cols-3 gap-8 px-12 py-16">
+<div class="flex flex-col gap-6">
+<div class="text-xl font-bold text-[#e9c176] font-headline uppercase tracking-widest">The Last Tribe</div>
+<p class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 leading-loose">
+                Model Town, Lahore.<br/>
+                The frontier's taste in the heart of the city.
+            </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-['Manrope'] text-xs tracking-[0.3em] uppercase text-[#e9c176] font-bold">Contact</h4>
+<div class="flex flex-col gap-2">
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://wa.me/923117770160" target="_blank">WhatsApp</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="#">Phone</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="#">Email</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-['Manrope'] text-xs tracking-[0.3em] uppercase text-[#e9c176] font-bold">Social</h4>
+<div class="flex flex-col gap-2">
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://instagram.com/thelasttribe" target="_blank">Instagram</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://facebook.com/thelasttribe" target="_blank">Facebook</a>
+</div>
+<div class="mt-8">
+<p class="font-['Manrope'] text-[10px] tracking-widest uppercase text-[#e5e2e1]/40">© 2024 The Last Tribe. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.hasAttribute('onclick')) return;
+        let text = btn.innerText.trim().toLowerCase();
+        
+        if (text === 'add to order') {
+            btn.onclick = () => { alert('Item added to cart!'); window.location.href = 'order_online.html'; };
+        } else if (text === 'order feast') {
+            btn.onclick = () => { window.location.href = 'order_online.html'; };
+        } else if (text === 'get directions') {
+            btn.onclick = () => { alert('Opening Google Maps directions to The Last Tribe, Model Town, Lahore...'); };
+        } else if (text === 'details') {
+            btn.onclick = () => { alert('Showing more details for this item...'); };
+        } else if (text === 'delivery' || text === 'takeaway') {
+            btn.onclick = () => { alert(btn.innerText + ' option selected.'); };
+        } else if (text.match(/^[0-9]{2}:[0-9]{2}$/)) {
+            btn.classList.add('time-btn');
+            btn.onclick = () => {
+                document.querySelectorAll('.time-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'text-primary', 'bg-surface-container-high');
+                    b.classList.add('border-outline-variant/30');
+                });
+                btn.classList.remove('border-outline-variant/30');
+                btn.classList.add('border-primary', 'text-primary', 'bg-surface-container-high');
+            };
+        } else if (text === '+') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     span.innerText = parseInt(span.innerText) + 1;
+                 }
+            };
+        } else if (text === '-') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     let val = parseInt(span.innerText);
+                     if (val > 1) span.innerText = val - 1;
+                 }
+            };
+        } else if (text === 'arrow_forward' || btn.querySelector('.material-symbols-outlined')) {
+            if (btn.closest('footer')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Thanks for subscribing to our newsletter!'); };
+            } else if (btn.closest('.flex') &&  btn.querySelector('.material-symbols-outlined')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Action performed!'); };
+            }
+        } else if (btn.type === 'submit' || text === 'book table' || text === 'confirm reservation') {
+             btn.onclick = (e) => { e.preventDefault(); alert('Reservation Confirmed! We look forward to seeing you.'); };
+        } else if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(text)) {
+            btn.onclick = () => { 
+                document.querySelectorAll('button').forEach(b => {
+                    let t = b.innerText.trim().toLowerCase();
+                    if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(t)) {
+                        b.classList.remove('border-b-2', 'border-primary', 'text-primary');
+                        b.classList.add('text-on-surface-variant');
+                    }
+                });
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('border-b-2', 'border-primary', 'text-primary');
+            };
+        }
+    });
+
+    document.querySelectorAll('a[href="#"]').forEach(a => {
+        a.onclick = (e) => { 
+            e.preventDefault(); 
+            let text = a.innerText.trim();
+            if(text) alert(text + ' link clicked!');
+        };
+    });
+});
+</script>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923117770160" target="_blank" class="fixed bottom-6 right-6 z-[100] bg-[#25D366] text-white w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_10px_30px_-5px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform cursor-pointer">
+    <svg class="w-8 h-8 pointer-events-none" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+</body></html>

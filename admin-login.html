@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Last Tribe | Admin Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#131313", "on-background": "#e5e2e1",
+                        primary: "#e9c176", "on-primary": "#412d00",
+                        "primary-container": "#c5a059", "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#4e4639"
+                    },
+                    fontFamily: { headline: ["Noto Serif"], body: ["Manrope"], label: ["Manrope"] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-outline-variant/30 max-w-sm w-full p-8 shadow-2xl relative">
+        <h2 class="text-3xl font-headline font-bold text-on-background uppercase tracking-tight mb-8 text-center text-primary">Admin Portal</h2>
+        <form id="loginForm" class="space-y-6">
+            <div class="space-y-2">
+                <input id="username" required class="w-full bg-transparent border-b-2 border-outline-variant py-4 px-0 focus:border-primary focus:ring-0 transition-all placeholder:text-outline-variant" placeholder="Username" type="text"/>
+            </div>
+            <div class="space-y-2">
+                <input id="password" required class="w-full bg-transparent border-b-2 border-outline-variant py-4 px-0 focus:border-primary focus:ring-0 transition-all placeholder:text-outline-variant" placeholder="Password" type="password"/>
+            </div>
+            <button type="submit" class="w-full bg-primary text-on-primary py-4 font-label text-sm font-bold uppercase tracking-[0.2em] hover:bg-primary-container transition-all shadow-lg">Login</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            // In a real app we'd POST to /api/auth.
+            // Since this is a simple dashboard built quickly, we'll use a hardcoded fallback 
+            // for the user presentation if the db isn't set up yet, or just set token.
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user === 'admin' && pass === 'password123') {
+                localStorage.setItem('admin_token', 'valid');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                alert('Invalid Credentials. Try admin / password123');
+            }
+        };
+    </script>
+</body>
+</html>

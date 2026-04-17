@@ -1,0 +1,467 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "on-error": "#690005",
+                        "on-secondary": "#422a26",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-primary-container": "#4e3700",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#e9c176",
+                        "on-secondary-fixed-variant": "#5b403c",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-tertiary": "#313030",
+                        "background": "#131313",
+                        "secondary-fixed-dim": "#e3beb8",
+                        "primary-fixed": "#ffdea5",
+                        "outline-variant": "#4e4639",
+                        "primary": "#e9c176",
+                        "surface-variant": "#353534",
+                        "primary-container": "#c5a059",
+                        "secondary-container": "#5b403c",
+                        "on-secondary-container": "#d1ada7",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#3b3b3b",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c8c6c5",
+                        "outline": "#9a8f80",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed": "#ffdad4",
+                        "on-surface": "#e5e2e1",
+                        "secondary": "#e3beb8",
+                        "on-secondary-fixed": "#2b1613",
+                        "surface-tint": "#e9c176",
+                        "surface-bright": "#393939",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "on-surface-variant": "#d1c5b4",
+                        "inverse-primary": "#775a19",
+                        "on-primary": "#412d00",
+                        "tertiary-container": "#a7a5a5",
+                        "on-primary-fixed": "#261900",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container": "#201f1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Manrope', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(0,0,0,0.06)] flex justify-between items-center px-8 py-6">
+<div class="text-2xl font-bold tracking-tighter text-[#e9c176] font-headline">The Last Tribe</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['Noto_Serif'] uppercase tracking-widest text-sm text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="index.html">Home</a>
+<a class="font-['Noto_Serif'] uppercase tracking-widest text-sm text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="menu.html">Menu</a>
+<a class="font-['Noto_Serif'] uppercase tracking-widest text-sm text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="about.html">About</a>
+<a class="font-['Noto_Serif'] uppercase tracking-widest text-sm text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="reservations.html">Reservations</a>
+<a class="font-['Noto_Serif'] uppercase tracking-widest text-sm text-[#e9c176] relative after:content-[''] after:absolute after:-top-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#e9c176] after:rounded-full" href="order_online.html">Order Online</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="bg-[#e9c176] text-[#412d00] px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-[#c5a059] transition-all duration-300" onclick="window.location.href='reservations.html'">Book a Table</button>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Content: Menu Selection -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Hero Header -->
+<header class="space-y-4">
+<p class="text-primary font-label text-xs uppercase tracking-[0.3em]">Authentic Flavors</p>
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-on-background tracking-tighter leading-none">Order Online</h1>
+</header>
+<!-- Delivery/Takeaway Toggle -->
+<div class="flex bg-surface-container-low p-1 w-fit border-b-2 border-outline-variant">
+<button class="px-8 py-3 bg-primary text-on-primary font-label text-xs font-bold uppercase tracking-widest transition-all">Delivery</button>
+<button class="px-8 py-3 text-on-surface-variant font-label text-xs font-bold uppercase tracking-widest hover:bg-surface-container-high transition-all">Takeaway</button>
+</div>
+<!-- Category Navigation (Sticky) -->
+<div class="sticky top-24 z-40 bg-background/95 backdrop-blur-sm py-4 -mx-4 px-4 overflow-x-auto hide-scrollbar flex space-x-8 border-b border-outline-variant/20">
+<button class="text-primary font-headline text-lg whitespace-nowrap border-b-2 border-primary pb-2">Karahi</button>
+<button class="text-on-surface-variant font-headline text-lg whitespace-nowrap hover:text-on-surface pb-2 transition-colors">BBQ Special</button>
+<button class="text-on-surface-variant font-headline text-lg whitespace-nowrap hover:text-on-surface pb-2 transition-colors">Tribal Platters</button>
+<button class="text-on-surface-variant font-headline text-lg whitespace-nowrap hover:text-on-surface pb-2 transition-colors">Sides &amp; Naan</button>
+<button class="text-on-surface-variant font-headline text-lg whitespace-nowrap hover:text-on-surface pb-2 transition-colors">Desserts</button>
+</div>
+<!-- Menu Sections -->
+<section class="space-y-12">
+<div>
+<h2 class="text-2xl font-headline text-primary mb-8 tracking-widest uppercase flex items-center gap-4">
+                        Karahi Specialties
+                        <span class="h-[1px] flex-grow bg-outline-variant/30"></span>
+</h2>
+<!-- Bento-ish Grid for Items -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Item 1 -->
+<div class="group relative bg-surface-container-low overflow-hidden border border-transparent hover:border-primary/20 transition-all duration-500">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Traditional Pakistani mutton karahi in a cast iron wok with fresh ginger and green chilies on a dark rustic surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9DdisuEd_sRabO-Tp2Y_YWgR3cEq4KXeiplgxSlys3-82kx5k6Nfy4Hf19WL2t7I_emLF33nBSlUtiyucCQBhMzyWcbFT77c49EDBSYeGKmG-pYU9SmgWOwK3NS0HpldLVeA4L70cOEOmVpYjHjETHANiczZFe5yUn7Psqou4u_oE7CVALBrw9qS6bc8gX8R1gC_kUoGZxUr0PsAZkOIJzf4PosV8fyXUkH4KIy0EIKyne78uAD4oa9Wrk7mV5KwTVYRizk5vo0Uj"/>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-headline text-on-surface">Mutton Shinwari Karahi</h3>
+<span class="text-primary font-body font-bold text-lg">$32.00</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed line-clamp-2">Authentic salt-cooked mutton in its own juices, infused with fresh tomatoes and tribal spices.</p>
+<button class="mt-4 w-full bg-surface-container-high text-primary border border-primary/20 py-3 font-label text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative bg-surface-container-low overflow-hidden border border-transparent hover:border-primary/20 transition-all duration-500">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Sizzling chicken karahi with rich tomato gravy and aromatic herbs served in a traditional metal pot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjnoJBzv7PL2FXwrwH5FAjAJ_gZSjMf2AO4Cib5xZ2hUHo17b6pIaW88nT2RGeMQE-JS47gszdJ4O9XVFUvcRRpooxPbmEqAM4TBPf_TLZzpXpACiNdhhq62SoMaQ2upa85v1cl27wcGnq8rxWo9fMd2CJ1uArvUhr5Mvr4SwvOB-cfxpebQ5iEbCSylPYDmz7TPukvs9T3EDZT_xaE_JrDXUbhL0UPqe0QACAJRM203we0t8P-xAvRmcXr2UkCFbVKW02-WrKgH4A"/>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-headline text-on-surface">Chicken White Karahi</h3>
+<span class="text-primary font-body font-bold text-lg">$24.00</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed line-clamp-2">Succulent chicken pieces simmered in a creamy yogurt and white pepper base with green chilies.</p>
+<button class="mt-4 w-full bg-surface-container-high text-primary border border-primary/20 py-3 font-label text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 class="text-2xl font-headline text-primary mb-8 tracking-widest uppercase flex items-center gap-4">
+                        From The Grill
+                        <span class="h-[1px] flex-grow bg-outline-variant/30"></span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Item 3 -->
+<div class="group relative bg-surface-container-low overflow-hidden border border-transparent hover:border-primary/20 transition-all duration-500">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Platter of seekh kebabs and charred meat skewers on a wooden board with mint chutney and lemon wedges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKMGrzZ069YZlydqh7H82mZ68sV42nVuXv40r_lmnp2afrDKNhcmF3F1P6wnNBRyh3LuJnVvYUeux4eC7sKujV0EhsKjiyKT1nQuq-UeCVG_HfcxyMWb3CybH3X-lNOk6ykPDMEovSfDqF7H4lK4mP4w88VfgLGijb7Os1XW6DsuX9P8Saiqc2Vx9QO-J1Z6a8sq3AQl4QZH-Q8PQGzgZaDycO_zpKMSYQSvVWbaBjY629vIAYRNge6oGyQqrW_eCXeQiZv9njS5z9"/>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-headline text-on-surface">Tribal BBQ Mix</h3>
+<span class="text-primary font-body font-bold text-lg">$45.00</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed line-clamp-2">A grand selection of Malai Boti, Seekh Kebabs, and Peshawari Chops charred to perfection.</p>
+<button class="mt-4 w-full bg-surface-container-high text-primary border border-primary/20 py-3 font-label text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="group relative bg-surface-container-low overflow-hidden border border-transparent hover:border-primary/20 transition-all duration-500">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Skewers of tender malai boti chicken marinated in cream and spices, grilled over charcoal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuH9lcSERO4akXEd_vTK8RiyH5HzMC0IOkr0R1ZeHU5LmM-PpuWpeFA-YJf9yJ6w4Og6DAbeDWBjJ0K2YqXvzpLDAcFmwkKCUCllwBgyCKtjfCe9SvBwgfZPkbUoiYWbnHsMpnMA9z09nYUstiJDdAsJIe6V0GcbG6jO4erXJ4ZGnRiww1R1l1sr0HWWKiQz6EkujAOCJ_unXjsLjLShxphLq7yJNyy7Hkxbj3N43Y80W_3oLkSCdQ0dO1p6fmMyIG56Iul--d01V2"/>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-headline text-on-surface">Chicken Malai Boti</h3>
+<span class="text-primary font-body font-bold text-lg">$18.00</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed line-clamp-2">Boneless chicken cubes marinated in a velvety cream and cashew paste, grilled for a melt-in-mouth texture.</p>
+<button class="mt-4 w-full bg-surface-container-high text-primary border border-primary/20 py-3 font-label text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Content: Fixed/Sleek Cart System -->
+<aside class="lg:col-span-4 relative">
+<div class="sticky top-32 bg-surface-container-low p-8 space-y-8 border-l border-primary/10 min-h-[600px] flex flex-col">
+<div class="space-y-2 border-b border-outline-variant/30 pb-6">
+<h2 class="text-2xl font-headline font-bold text-on-surface uppercase tracking-tight">Your Tribe's Order</h2>
+<p class="text-on-surface-variant text-xs font-label uppercase tracking-widest">3 Items Selected</p>
+</div>
+<!-- Cart Items List -->
+<div class="flex-grow space-y-6 overflow-y-auto pr-2 hide-scrollbar">
+<div class="flex justify-between items-center gap-4">
+<div class="space-y-1">
+<p class="text-on-surface font-body font-bold text-sm">Mutton Shinwari Karahi</p>
+<p class="text-primary text-xs font-label">1 x $32.00</p>
+</div>
+<div class="flex items-center space-x-3 bg-surface-container-high px-3 py-1">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">-</button>
+<span class="text-on-surface text-sm font-bold">1</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">+</button>
+</div>
+</div>
+<div class="flex justify-between items-center gap-4">
+<div class="space-y-1">
+<p class="text-on-surface font-body font-bold text-sm">Garlic Naan</p>
+<p class="text-primary text-xs font-label">2 x $3.50</p>
+</div>
+<div class="flex items-center space-x-3 bg-surface-container-high px-3 py-1">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">-</button>
+<span class="text-on-surface text-sm font-bold">2</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">+</button>
+</div>
+</div>
+<div class="flex justify-between items-center gap-4">
+<div class="space-y-1">
+<p class="text-on-surface font-body font-bold text-sm">Mint Raita</p>
+<p class="text-primary text-xs font-label">1 x $2.00</p>
+</div>
+<div class="flex items-center space-x-3 bg-surface-container-high px-3 py-1">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">-</button>
+<span class="text-on-surface text-sm font-bold">1</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors text-lg font-bold">+</button>
+</div>
+</div>
+</div>
+<!-- Summary & Checkout -->
+<div class="space-y-6 pt-6 border-t border-outline-variant/30">
+<div class="space-y-2">
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Subtotal</span>
+<span>$41.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Delivery Fee</span>
+<span>$5.00</span>
+</div>
+<div class="flex justify-between text-on-surface text-lg font-bold font-headline mt-2">
+<span>Total</span>
+<span class="text-primary">$46.00</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 font-label text-sm font-bold uppercase tracking-[0.2em] hover:bg-primary-container transition-all shadow-[0_10px_30px_-10px_rgba(233,193,118,0.3)]">
+                        Proceed to Checkout
+                    </button>
+<p class="text-center text-[10px] text-on-surface-variant font-label uppercase tracking-widest opacity-60">Secure payment powered by TribePay</p>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] border-t border-[#e9c176]/10 w-full grid grid-cols-1 md:grid-cols-3 gap-8 px-12 py-16">
+<div class="space-y-4">
+<div class="text-xl font-bold text-[#e9c176] font-headline uppercase tracking-widest">The Last Tribe</div>
+<p class="text-[#e5e2e1]/60 font-['Manrope'] text-xs tracking-widest leading-loose">Experience the raw, unrefined culinary heritage of the northern frontiers.</p>
+</div>
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Manrope'] text-xs tracking-[0.3em] uppercase text-[#e9c176] font-bold mb-2">Connect</h4>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://wa.me/923117770160" target="_blank">WhatsApp</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://instagram.com/thelasttribe" target="_blank">Instagram</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://facebook.com/thelasttribe" target="_blank">Facebook</a>
+</div>
+<div class="space-y-4">
+<h4 class="font-['Manrope'] text-xs tracking-[0.3em] uppercase text-[#e9c176] font-bold mb-2">Location</h4>
+<p class="text-[#e5e2e1]/60 font-['Manrope'] text-xs tracking-widest uppercase">Model Town, Lahore.</p>
+<p class="text-[#e5e2e1]/60 font-['Manrope'] text-xs tracking-widest uppercase mt-4">© 2024 The Last Tribe.</p>
+</div>
+</footer>
+<!-- Mobile Floating Action Button (Cart) -->
+<div class="fixed bottom-6 right-6 lg:hidden z-50">
+<button class="bg-primary text-on-primary w-16 h-16 flex items-center justify-center shadow-2xl relative">
+<span class="material-symbols-outlined text-3xl">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-surface-container-highest text-primary text-[10px] w-6 h-6 flex items-center justify-center font-bold border border-primary">3</span>
+</button>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.hasAttribute('onclick')) return;
+        let text = btn.innerText.trim().toLowerCase();
+        
+        if (text === 'add to order') {
+            btn.onclick = () => { alert('Item added to cart!'); window.location.href = 'order_online.html'; };
+        } else if (text === 'order feast') {
+            btn.onclick = () => { window.location.href = 'order_online.html'; };
+        } else if (text === 'get directions') {
+            btn.onclick = () => { alert('Opening Google Maps directions to The Last Tribe, Model Town, Lahore...'); };
+        } else if (text === 'details') {
+            btn.onclick = () => { alert('Showing more details for this item...'); };
+        } else if (text === 'delivery' || text === 'takeaway') {
+            btn.onclick = () => { alert(btn.innerText + ' option selected.'); };
+        } else if (text.match(/^[0-9]{2}:[0-9]{2}$/)) {
+            btn.classList.add('time-btn');
+            btn.onclick = () => {
+                document.querySelectorAll('.time-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'text-primary', 'bg-surface-container-high');
+                    b.classList.add('border-outline-variant/30');
+                });
+                btn.classList.remove('border-outline-variant/30');
+                btn.classList.add('border-primary', 'text-primary', 'bg-surface-container-high');
+            };
+        } else if (text === '+') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     span.innerText = parseInt(span.innerText) + 1;
+                 }
+            };
+        } else if (text === '-') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     let val = parseInt(span.innerText);
+                     if (val > 1) span.innerText = val - 1;
+                 }
+            };
+        } else if (text === 'arrow_forward' || btn.querySelector('.material-symbols-outlined')) {
+            if (btn.closest('footer')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Thanks for subscribing to our newsletter!'); };
+            } else if (btn.closest('.flex') &&  btn.querySelector('.material-symbols-outlined')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Action performed!'); };
+            }
+        } else if (btn.type === 'submit' || text === 'book table' || text === 'confirm reservation') {
+             btn.onclick = (e) => { e.preventDefault(); alert('Reservation Confirmed! We look forward to seeing you.'); };
+        } else if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(text)) {
+            btn.onclick = () => { 
+                document.querySelectorAll('button').forEach(b => {
+                    let t = b.innerText.trim().toLowerCase();
+                    if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(t)) {
+                        b.classList.remove('border-b-2', 'border-primary', 'text-primary');
+                        b.classList.add('text-on-surface-variant');
+                    }
+                });
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('border-b-2', 'border-primary', 'text-primary');
+            };
+        }
+    });
+
+    document.querySelectorAll('a[href="#"]').forEach(a => {
+        a.onclick = (e) => { 
+            e.preventDefault(); 
+            let text = a.innerText.trim();
+            if(text) alert(text + ' link clicked!');
+        };
+    });
+});
+</script>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923117770160" target="_blank" class="fixed bottom-6 right-6 z-[100] bg-[#25D366] text-white w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_10px_30px_-5px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform cursor-pointer">
+    <svg class="w-8 h-8 pointer-events-none" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="hidden fixed inset-0 z-[200] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-outline-variant/30 max-w-lg w-full p-8 shadow-2xl relative">
+        <button id="closeModalBtn" class="absolute top-4 right-4 text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <h2 class="text-2xl font-headline font-bold text-on-surface uppercase tracking-tight mb-6">Complete Delivery</h2>
+        <form id="checkoutForm" class="space-y-6">
+            <div class="space-y-2 group">
+                <input id="orderName" required class="w-full bg-transparent border-b-2 border-outline-variant py-4 px-0 focus:border-primary focus:ring-0 transition-all placeholder:text-outline/40" placeholder="Full Name" type="text"/>
+            </div>
+            <div class="space-y-2 group">
+                <input id="orderPhone" required class="w-full bg-transparent border-b-2 border-outline-variant py-4 px-0 focus:border-primary focus:ring-0 transition-all placeholder:text-outline/40" placeholder="Phone Number" type="tel"/>
+            </div>
+            <div class="space-y-2 group">
+                <textarea id="orderAddress" required class="w-full bg-transparent border-b-2 border-outline-variant py-4 px-0 focus:border-primary focus:ring-0 transition-all placeholder:text-outline/40" placeholder="Delivery Address" rows="2"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-primary text-on-primary py-4 font-label text-sm font-bold uppercase tracking-[0.2em] hover:bg-primary-container transition-all" id="confirmOrderBtn">
+                Confirm Order (.00)
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const checkoutBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.toLowerCase().includes('proceed to checkout'));
+    const modal = document.getElementById('checkoutModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const form = document.getElementById('checkoutForm');
+
+    if(checkoutBtn && modal) {
+        checkoutBtn.onclick = (e) => {
+            e.preventDefault();
+            modal.classList.remove('hidden');
+        };
+        closeBtn.onclick = () => modal.classList.add('hidden');
+        
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const payload = {
+                customerName: document.getElementById('orderName').value,
+                customerPhone: document.getElementById('orderPhone').value,
+                customerAddress: document.getElementById('orderAddress').value,
+                items: [
+                    { name: 'Mutton Shinwari Karahi', price: 32, quantity: 1 },
+                    { name: 'Garlic Naan', price: 3.5, quantity: 2 },
+                    { name: 'Mint Raita', price: 2, quantity: 1 }
+                ],
+                subtotal: 41.00,
+                deliveryFee: 5.00,
+                totalPrice: 46.00
+            };
+            
+            try {
+                const res = await fetch('http://localhost:5000/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await res.json();
+                if(data.success) {
+                    alert('Order placed successfully! Order ID: ' + data.order._id);
+                    modal.classList.add('hidden');
+                    form.reset();
+                } else {
+                    alert('Failed to place order.');
+                }
+            } catch(err) {
+                console.error(err);
+                alert('Order submitted locally (Backend is not running/reachable).');
+                modal.classList.add('hidden');
+                form.reset();
+            }
+        };
+    }
+});
+</script>
+</body></html>

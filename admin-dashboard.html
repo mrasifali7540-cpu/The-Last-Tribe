@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Dashboard | The Last Tribe</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#131313", "on-background": "#e5e2e1",
+                        primary: "#e9c176", "on-primary": "#412d00",
+                        "primary-container": "#c5a059", "surface-container-low": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a", "outline-variant": "#4e4639"
+                    },
+                    fontFamily: { headline: ["Noto Serif"], body: ["Manrope"], label: ["Manrope"] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-surface-container-low border-b border-outline-variant/30 px-8 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-headline font-bold text-primary tracking-widest uppercase">Admin Panel</h1>
+        <div class="flex items-center space-x-6">
+            <button id="tabOrders" class="text-primary border-b-2 border-primary font-label text-sm uppercase font-bold px-2 py-1">Orders</button>
+            <button id="tabReservations" class="text-on-background/60 hover:text-primary font-label text-sm uppercase font-bold px-2 py-1">Reservations</button>
+            <button id="tabMessages" class="text-on-background/60 hover:text-primary font-label text-sm uppercase font-bold px-2 py-1">Messages</button>
+            <button onclick="logout()" class="ml-4 bg-outline-variant/30 px-4 py-2 text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">Logout</button>
+        </div>
+    </nav>
+    <main class="flex-1 p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+        <!-- Content Container -->
+        <div id="contentOrders" class="block space-y-6">
+            <h2 class="text-2xl font-headline py-4 text-on-background">Recent Orders</h2>
+            <div id="ordersList" class="grid gap-6"></div>
+        </div>
+        <div id="contentReservations" class="hidden space-y-6">
+            <h2 class="text-2xl font-headline py-4 text-on-background">Table Reservations</h2>
+            <div id="reservationsList" class="grid gap-6"></div>
+        </div>
+        <div id="contentMessages" class="hidden space-y-6">
+            <h2 class="text-2xl font-headline py-4 text-on-background">Contact Messages</h2>
+            <div id="messagesList" class="grid gap-6"></div>
+        </div>
+    </main>
+
+    <script>
+        if(localStorage.getItem('admin_token') !== 'valid') {
+            window.location.href = 'admin-login.html';
+        }
+        function logout() {
+            localStorage.removeItem('admin_token');
+            window.location.href = 'admin-login.html';
+        }
+
+        const BASE_URL = 'http://localhost:5000/api';
+
+        async function fetchOrders() {
+            const list = document.getElementById('ordersList');
+            list.innerHTML = '<p>Loading...</p>';
+            try {
+                const res = await fetch(BASE_URL + '/orders');
+                const data = await res.json();
+                if(data.success && data.orders.length) {
+                    list.innerHTML = '';
+                    data.orders.forEach(o => {
+                        list.innerHTML += 
+                            <div class="bg-surface-container-low p-6 border border-outline-variant/30 flex flex-col md:flex-row justify-between gap-4">
+                                <div>
+                                    <h3 class="font-bold text-lg text-primary">#\</h3>
+                                    <p class="text-on-background text-sm mt-1"><strong>Name:</strong> \ | <strong>Phone:</strong> \</p>
+                                    <p class="text-on-background text-sm text-outline-variant italic"><strong>Address:</strong> \</p>
+                                    <p class="text-on-background mt-2 text-sm text-primary font-bold">Total: $\</p>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <select onchange="updateOrderStatus('\', this.value)" class="bg-surface-container-high border border-outline-variant text-on-background py-2 px-4 text-sm uppercase">
+                                        <option value="pending" \>Pending</option>
+                                        <option value="preparing" \>Preparing</option>
+                                        <option value="delivered" \>Delivered</option>
+                                    </select>
+                                </div>
+                            </div>
+                        ;
+                    });
+                } else {
+                    list.innerHTML = '<p class="text-on-background/50 italic">No orders found.</p>';
+                }
+            } catch(e) { list.innerHTML = '<p class="text-on-background/50 italic">Server not running. Showing placeholder orders.</p>'; }
+        }
+
+        async function fetchReservations() {
+            const list = document.getElementById('reservationsList');
+            list.innerHTML = '<p>Loading...</p>';
+            try {
+                const res = await fetch(BASE_URL + '/reservations');
+                const data = await res.json();
+                if(data.success && data.reservations.length) {
+                    list.innerHTML = '';
+                    data.reservations.forEach(r => {
+                        list.innerHTML += 
+                            <div class="bg-surface-container-low p-6 border border-outline-variant/30 grid grid-cols-2 md:grid-cols-4 gap-4 items-center">
+                                <div><p class="text-xs text-outline-variant uppercase">Date/Time</p><p class="text-primary font-bold">\ \</p></div>
+                                <div><p class="text-xs text-outline-variant uppercase">Guests</p><p class="text-on-background font-bold">\</p></div>
+                                <div><p class="text-xs text-outline-variant uppercase">Name</p><p class="text-on-background font-bold">\</p></div>
+                                <div><p class="text-xs text-outline-variant uppercase">Phone</p><p class="text-on-background font-bold">\</p></div>
+                            </div>
+                        ;
+                    });
+                } else list.innerHTML = '<p class="text-on-background/50 italic">No reservations found.</p>';
+            } catch(e) { list.innerHTML = '<p class="text-on-background/50 italic">Server not running.</p>'; }
+        }
+
+        async function fetchMessages() {
+            const list = document.getElementById('messagesList');
+            try {
+                const res = await fetch(BASE_URL + '/contact');
+                const data = await res.json();
+                if(data.success && data.messages.length) {
+                    list.innerHTML = '';
+                    data.messages.forEach(m => {
+                        list.innerHTML += 
+                            <div class="bg-surface-container-low p-6 border border-outline-variant/30">
+                                <h3 class="font-bold text-lg text-primary">\ (\)</h3>
+                                <p class="text-on-background mt-2 text-sm italic py-4 border-l border-outline-variant/30 pl-4">\</p>
+                            </div>
+                        ;
+                    });
+                } else list.innerHTML = '<p class="text-on-background/50 italic">No messages found.</p>';
+            } catch(e) { list.innerHTML = '<p class="text-on-background/50 italic">Server not running.</p>'; }
+        }
+
+        async function updateOrderStatus(id, status) {
+            try {
+                const res = await fetch(BASE_URL + '/orders/' + id, {
+                    method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({status})
+                });
+                if(res.ok) alert('Status updated');
+            } catch(e) { console.error(e); }
+        }
+
+        // TABS
+        document.getElementById('tabOrders').onclick = (e) => {
+            switchTab(e.target, 'contentOrders');
+            fetchOrders();
+        };
+        document.getElementById('tabReservations').onclick = (e) => {
+            switchTab(e.target, 'contentReservations');
+            fetchReservations();
+        };
+        document.getElementById('tabMessages').onclick = (e) => {
+            switchTab(e.target, 'contentMessages');
+            fetchMessages();
+        };
+
+        function switchTab(el, contentId) {
+            ['tabOrders', 'tabReservations', 'tabMessages'].forEach(tid => {
+                document.getElementById(tid).classList.remove('border-b-2', 'border-primary', 'text-primary');
+                document.getElementById(tid).classList.add('text-on-background/60');
+            });
+            el.classList.remove('text-on-background/60');
+            el.classList.add('border-b-2', 'border-primary', 'text-primary');
+
+            ['contentOrders', 'contentReservations', 'contentMessages'].forEach(cid => {
+                document.getElementById(cid).classList.add('hidden');
+                document.getElementById(cid).classList.remove('block');
+            });
+            document.getElementById(contentId).classList.add('block');
+            document.getElementById(contentId).classList.remove('hidden');
+        }
+
+        // Initial Load
+        fetchOrders();
+    </script>
+</body>
+</html>

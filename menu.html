@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#131313",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-container-highest": "#353534",
+                    "on-error": "#690005",
+                    "on-secondary": "#422a26",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-container": "#4e3700",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#e9c176",
+                    "on-secondary-fixed-variant": "#5b403c",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-tertiary": "#313030",
+                    "background": "#131313",
+                    "secondary-fixed-dim": "#e3beb8",
+                    "primary-fixed": "#ffdea5",
+                    "outline-variant": "#4e4639",
+                    "primary": "#e9c176",
+                    "surface-variant": "#353534",
+                    "primary-container": "#c5a059",
+                    "secondary-container": "#5b403c",
+                    "on-secondary-container": "#d1ada7",
+                    "on-primary-fixed-variant": "#5d4201",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#3b3b3b",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "tertiary": "#c8c6c5",
+                    "outline": "#9a8f80",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#ffdad4",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#e3beb8",
+                    "on-secondary-fixed": "#2b1613",
+                    "surface-tint": "#e9c176",
+                    "surface-bright": "#393939",
+                    "surface": "#131313",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "on-surface-variant": "#d1c5b4",
+                    "inverse-primary": "#775a19",
+                    "on-primary": "#412d00",
+                    "tertiary-container": "#a7a5a5",
+                    "on-primary-fixed": "#261900",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container": "#201f1f"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Manrope', sans-serif;
+        }
+        .noto-serif { font-family: 'Noto Serif', serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-none">
+<div class="text-2xl font-bold tracking-tighter text-[#e9c176]">The Last Tribe</div>
+<div class="hidden md:flex gap-12 font-['Noto_Serif'] uppercase tracking-widest text-sm">
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="index.html">Home</a>
+<a class="text-[#e9c176] relative after:content-[''] after:absolute after:-top-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#e9c176] after:rounded-full" href="menu.html">Menu</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="about.html">About</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="reservations.html">Reservations</a>
+<a class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors" href="order_online.html">Order Online</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-['Noto_Serif'] uppercase tracking-widest text-xs font-bold hover:bg-primary-container transition-all active:scale-95" onclick="window.location.href='reservations.html'">Book a Table</button>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Hero Section -->
+<header class="px-8 mb-20 text-center max-w-4xl mx-auto">
+<span class="text-primary font-label text-xs tracking-[0.3em] uppercase mb-4 block">Our Culinary Heritage</span>
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-on-surface mb-6 tracking-tight">The Ancestral Menu</h1>
+<p class="text-on-surface-variant font-body text-lg leading-relaxed opacity-80">
+                A journey through the rugged terrains of the North. From the crackling fires of our BBQ pits to the rich, slow-simmered depths of our Karahis, every dish is a testament to tradition.
+            </p>
+</header>
+<!-- Category Filter (Sticky) -->
+<div class="sticky top-[88px] z-40 bg-background/95 backdrop-blur-md py-6 mb-12 border-b border-outline-variant/10">
+<div class="flex justify-center gap-4 md:gap-12 overflow-x-auto hide-scrollbar px-8">
+<a class="whitespace-nowrap font-headline text-primary text-xl tracking-wide border-b-2 border-primary pb-2" href="#karahi">Karahi</a>
+<a class="whitespace-nowrap font-headline text-on-surface/60 hover:text-primary transition-colors text-xl tracking-wide pb-2" href="#bbq">BBQ</a>
+<a class="whitespace-nowrap font-headline text-on-surface/60 hover:text-primary transition-colors text-xl tracking-wide pb-2" href="#pulao">Pulao</a>
+<a class="whitespace-nowrap font-headline text-on-surface/60 hover:text-primary transition-colors text-xl tracking-wide pb-2" href="#drinks">Drinks</a>
+</div>
+</div>
+<!-- Menu Content -->
+<div class="space-y-32 px-8 max-w-7xl mx-auto">
+<!-- Karahi Section -->
+<section class="scroll-mt-40" id="karahi">
+<div class="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-12">
+<h2 class="text-4xl font-headline text-on-surface italic">The Karahi Masters</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/20 mx-8 hidden md:block"></div>
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Slow-Cooked Excellence</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant/10 border border-outline-variant/10">
+<!-- Item 1 (Popular) -->
+<div class="group bg-surface hover:bg-surface-container-high transition-all duration-500 p-8 flex flex-col justify-between">
+<div>
+<div class="relative mb-6 overflow-hidden h-64">
+<img alt="Dumba Karahi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" data-alt="Close-up of traditional Dumba Karahi in a dark iron wok with vibrant green chilies and ginger garnishing, moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR23G5HJoDXKIqWMvIaq7qHAPSnsULFdpF-FT8GK6yHb1UTLEkxOMtZy6oWyz3MX1QdTf5AjNvJC8JGxgxMHB23lmLXr-0NRRst2T2e13B3tWBBe6VXCWr8I7foDAxTY4whWWn2NNSEfaguSWxhHJm8TX0edqzDrThwdH4a1ZuHNgFB1Agoy_RMDPadB0wO3NX5Cv6j6mJK-dT9Vs-zovWbs0HTwQDnUlEvJ4uiJiO6PAG62nZr0kr16G9KXaFfzOZbIneWJhmy43o"/>
+<span class="absolute top-4 left-4 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1">Popular</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-2xl font-headline text-on-surface">Dumba Karahi</h3>
+<span class="text-primary font-body font-bold">Rs. 3,200</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed mb-8">
+                                Signature Shinwari style lamb cooked in its own fat with minimal spices and organic tomatoes.
+                            </p>
+</div>
+<button class="w-full py-4 border border-outline-variant/20 text-on-surface-variant text-xs uppercase tracking-widest font-bold group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all">Add to Order</button>
+</div>
+<!-- Item 2 -->
+<div class="group bg-surface hover:bg-surface-container-high transition-all duration-500 p-8 flex flex-col justify-between">
+<div>
+<div class="relative mb-6 overflow-hidden h-64">
+<img alt="Chicken Karahi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" data-alt="Traditional Pakistani Chicken Karahi served in a heavy cast iron pot with garnish of coriander and sliced ginger on a dark surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGM_imFAlrTd6LQNAHfRKogB5YKT3K-8GbszDjaJHAxpwXLux-zDsW_izuvCVO6J-poHftNdnrURU208rJJwBQNBF-ybsq8Ez8FgnA6fobbtfmuClJWK2jTZ1mgezdwAnrCnw7Q7UDZSXdEYGUfqs3SOZXvjawBZ2DMc3sdDKucZoKpcMGlp3LiJ7zG8oJi4ShFsKS0SvJb4mWKkgBUZWhMOKtUJKJGt9l5gKBBLsYxVv1YYyHS4pguYP9MmwsHhH6oxT-FseMXohs"/>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-2xl font-headline text-on-surface">Peshawari Charsi</h3>
+<span class="text-primary font-body font-bold">Rs. 2,400</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed mb-8">
+                                Authentic Namak Mandi recipe. Tender chicken pieces prepared with black pepper and green chilies.
+                            </p>
+</div>
+<button class="w-full py-4 border border-outline-variant/20 text-on-surface-variant text-xs uppercase tracking-widest font-bold group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all">Add to Order</button>
+</div>
+<!-- Item 3 -->
+<div class="group bg-surface hover:bg-surface-container-high transition-all duration-500 p-8 flex flex-col justify-between">
+<div>
+<div class="relative mb-6 overflow-hidden h-64">
+<img alt="Mutton Karahi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" data-alt="Rich dark mutton karahi with thick gravy, served in a rustic metal dish with scattered spices and herbs around it" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnSdDyfQu8M3qEcdns4GxEcCKfCh14wI_-_Lw7ALFxK1v5HYTcP1vOlWktIbN89nSTOD9-nxcMkkEARHrxUYEvZ-QAbfFX15XqIgNX0x4eTkGh__CVggEYuXCc3xgUjepY8Jh9TnZsn4PcJnZuW-AAWu02wEXZpHC3aePd9ukwQtfpNsfSSufHstwegbo6WubHqM1nfxjVq5fI87vR5b7JUWnWotK8J36l0aGHNYHYWnBWOMR7glJwQWwqHoqBlwF94nmdiaYECuiB"/>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-2xl font-headline text-on-surface">Black Pepper Mutton</h3>
+<span class="text-primary font-body font-bold">Rs. 2,800</span>
+</div>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed mb-8">
+                                Prime cuts of goat meat simmered in a creamy yogurt base with freshly ground peppercorns.
+                            </p>
+</div>
+<button class="w-full py-4 border border-outline-variant/20 text-on-surface-variant text-xs uppercase tracking-widest font-bold group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all">Add to Order</button>
+</div>
+</div>
+</section>
+<!-- BBQ Section -->
+<section class="scroll-mt-40" id="bbq">
+<div class="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-12">
+<h2 class="text-4xl font-headline text-on-surface italic">Embers &amp; Flame</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/20 mx-8 hidden md:block"></div>
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Charcoal Grilled</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Feature BBQ Card -->
+<div class="relative h-[600px] group overflow-hidden">
+<img alt="Mixed Grill" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="Assorted meat kebabs and tikkas on a large platter with smoke rising, dark atmospheric background, golden highlights on the meat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3gD41evlARHoRytDH9cdRlfFb-6Ek2InRTA1zxydYTQCXyBqujVRA7JuNobB345Lg7IWkraPnntfdZ6yz1CdyyKY85TlH6n-tVoTWD8Fpny2PwfaGDuDLegYNGwdEAs5c8vs9qvllEvQx9q5MchGltpznrYsZkjr1QLG9NAs1UJ3w6VVSwmJn0115IjeuJasVjmTktOAE9lcImOCnJjqM1P0XrxaW8E4rRHeN0ewNC2CllcAteLkzSgr3pC0vLhLGMq30YsWll8Pp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10 w-full">
+<span class="text-primary font-label text-[10px] uppercase tracking-widest mb-2 block">Chef's Selection</span>
+<h3 class="text-4xl font-headline text-on-surface mb-2">Tribal Platter</h3>
+<p class="text-on-surface-variant mb-6 max-w-sm">A feast for the whole tribe. Includes Lamb Chops, Seekh Kebabs, and Malai Boti.</p>
+<div class="flex justify-between items-center">
+<span class="text-primary text-2xl font-bold">Rs. 5,500</span>
+<button class="bg-primary text-on-primary px-8 py-3 font-bold text-xs uppercase tracking-widest transition-all hover:bg-primary-container">Order Feast</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<!-- BBQ Item 1 -->
+<div class="flex bg-surface-container-low group border-l-2 border-transparent hover:border-primary transition-all">
+<div class="w-1/3 overflow-hidden">
+<img alt="Lamb Chops" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Grilled lamb chops with charred edges served on a slate board, dramatic top-down lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2rVfCtooYlBAFnt-oqgV2RotIlsdh-25gA6-KeRnfK6FvCYjufcC7QWb_Xs_aTSj_uqx5uGZeny3j7dajgzX7lQMd63--X9wtTcK9Q-JdwDpZ6Q4Rn-S94wDvvwbjRqjg4hIrBquQgJ1mT6NvLt9sB3ZLiqnR5PPNbj-8GIuFsTKJx-lMNo1OE-kbHuvMfl5A2K2QzVYMaQTF3WLel6pRwgAn8NMxjwOQqHmjI9pc0p7f-d89hqDzQdAdEyshxqBvIT6N06-lcvZU"/>
+</div>
+<div class="w-2/3 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-2">
+<h4 class="text-xl font-headline">Namkeen Chops</h4>
+<span class="text-primary font-bold">Rs. 1,850</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Salt-rubbed lamb chops grilled over slow charcoal fire.</p>
+<button class="self-start text-xs uppercase tracking-[0.2em] font-bold text-primary hover:text-on-surface transition-colors">Details</button>
+</div>
+</div>
+<!-- BBQ Item 2 -->
+<div class="flex bg-surface-container-low group border-l-2 border-transparent hover:border-primary transition-all">
+<div class="w-1/3 overflow-hidden">
+<img alt="Seekh Kebab" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up of sizzling hand-made beef seekh kebabs with smoke and fresh herbs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC821F31dc27b9nDM1zkX5W1QvZM8EnFpAxvz2rl6zXG7qmw39KgCu9qjB6PfpVMC59FG4ttjmExxofDn3e6ZDCy5Hkq8o4NhDBjhaDBCJUDbcanVSqGsNVHzN8jbjvQU4s8BGdxq7HhjqVUj-eovGfKtGCsdTRYFxKWVBUW2T38mx0dX_otHpz_mpWqsCr13beySJ-XGCjvSwBdqyX-6ptF5BXLURodRD3EOul-PCY6J1k7MfTeey6jNZcZygR5vgAdqzrReyIqAnv"/>
+</div>
+<div class="w-2/3 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-2">
+<h4 class="text-xl font-headline">Kandahari Kebab</h4>
+<span class="text-primary font-bold">Rs. 1,200</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Minced beef mixed with pomegranate seeds and tribal spices.</p>
+<button class="self-start text-xs uppercase tracking-[0.2em] font-bold text-primary hover:text-on-surface transition-colors">Details</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pulao Section (Asymmetric Layout) -->
+<section class="scroll-mt-40" id="pulao">
+<div class="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-12">
+<h2 class="text-4xl font-headline text-on-surface italic">Grains of Tradition</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/20 mx-8 hidden md:block"></div>
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Aromatic Rice</span>
+</div>
+<div class="flex flex-col lg:flex-row gap-12 items-center">
+<div class="w-full lg:w-1/2 order-2 lg:order-1">
+<div class="space-y-12">
+<div class="border-b border-outline-variant/10 pb-8 hover:translate-x-4 transition-transform duration-300 group">
+<div class="flex justify-between items-end mb-2">
+<h3 class="text-3xl font-headline group-hover:text-primary transition-colors">Kabuli Pulao</h3>
+<span class="text-primary text-lg font-bold">Rs. 1,450</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed">Long-grain basmati rice cooked in meat stock, topped with caramelized carrots, raisins, and tender lamb shank.</p>
+</div>
+<div class="border-b border-outline-variant/10 pb-8 hover:translate-x-4 transition-transform duration-300 group">
+<div class="flex justify-between items-end mb-2">
+<h3 class="text-3xl font-headline group-hover:text-primary transition-colors">Yakhni Pulao</h3>
+<span class="text-primary text-lg font-bold">Rs. 1,250</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed">Fragrant rice infused with a 12-hour simmered bone broth and aromatic spices.</p>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2 order-1 lg:order-2">
+<div class="relative bg-surface-container-high p-4">
+<img alt="Kabuli Pulao" class="w-full aspect-square object-cover" data-alt="Overhead view of authentic Kabuli Pulao with raisins and carrots served on a large brass plate, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb-iFWTJSxWQxR6sDVf902noSl3eMjtr0t4wHNXnajMRQVnnc8oeahLyILSzf6zpfwlNmWAx_QY-YTxM94BjF9XfBRinAAvgzD6Z55AiM3wkk7i_Hc44-FPvjjdj18UihQ22Q3mOE7gued1l2HQ8C3sRjjZczgvFuhBlrnBu8TUNCtlVwuOiBwtSXjQCJryk_oZKdyGCYdVgV0BQ9bDQH-UfnChunYEaHJZicU88GppkwQO04QBnGcHBHraoqjXo4j7RTKCifGtlHa"/>
+<div class="absolute -bottom-8 -left-8 bg-primary p-8 hidden md:block">
+<p class="font-headline text-on-primary text-xl italic">"The essence of Afghani hospitality in every grain."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Drinks Section -->
+<section class="scroll-mt-40" id="drinks">
+<div class="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-12">
+<h2 class="text-4xl font-headline text-on-surface italic">Nectar of the Valley</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/20 mx-8 hidden md:block"></div>
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Cool &amp; Refreshing</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="text-center group">
+<div class="w-full aspect-[3/4] overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Lassi" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Traditional yogurt drink in a clay cup, topped with thick cream and mint leaf, rustic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp7X9mjuzMEQWqL2Wv2HgfH-19PXtYr4dxn0IT6yAMEYQNPRJ3jt8G8-OQV6QOmugckcDIluQ-DPXrV5mlwRXs0-W3QGGCLdc3CCdmMxQICIpnLT6i1AHFppS7IyadBubwMVCtFUnR9pk6uw1-np7WV2Z_CxBx3VGJLNjmImAJUi6NNZOk89ei042ntTksZbPTDZUxYbS5KlaE3MQzSz_sTcQTOGg5XWdKWingdQcFplQYLNcvnJmW33_0ZyD_xKfkCXDWwy63_Wpg"/>
+</div>
+<h4 class="font-headline text-lg">Mithi Lassi</h4>
+<p class="text-primary text-sm">Rs. 450</p>
+</div>
+<div class="text-center group">
+<div class="w-full aspect-[3/4] overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Peshawari Qahwa" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Clear green tea in a traditional small glass cup with cardamom and a side of dates on a dark tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAV3hZ3uCzbQ_lOK5xCFUdxe_uCP8A8fbtnTAAQpNr1UMYiH_OQpaS6UwL3y6PadljvnXZQSa2toO2-9hfd-cIsiQsDi6cAJCSuG0fAe7wYfg9lIWdxUNCzIUFiLDajYUB0RHQAUd_QNE96UXX7wX0VMXza9ZGciffCHu9fFp4_0yCU1va1o554_fgoQiKQNjRS4uIBQi0TAWVPaIVHF3EpI9lL-uP_vWhddqf41V5FgJezGwOPSXmS4ivTAs2hwOo0d74olcLiR1C"/>
+</div>
+<h4 class="font-headline text-lg">Tribal Qahwa</h4>
+<p class="text-primary text-sm">Rs. 300</p>
+</div>
+<div class="text-center group">
+<div class="w-full aspect-[3/4] overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Mint Lemonade" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Refreshing tall glass of mint lemonade with ice cubes and lemon slices, dark contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIMZjpDgTNSbwJ--PVoJooYiD6okal8qBc5RU3r-LFya5K3OqARQp87nMAkUTqDaAl3-thWSCmWIqmHwyYlY2QVtwlRMBhg1OQSHwwdJwpmMJcvjip1uIeupHHnj8rMb5USsytKjlD40GHwNwoA7qbYWFZCbii4T0bhIKkda9WA6EeUzWlnZ4FoC2j7AxevSYF0Vmn7fdZUadXBfzI0f0Q-3Z8CAYsvg3ihjZIeSOWgsvOTUyYQsS7yoFzmrSpUZroaqoL-Cbw6vyS"/>
+</div>
+<h4 class="font-headline text-lg">Mint Cooler</h4>
+<p class="text-primary text-sm">Rs. 550</p>
+</div>
+<div class="text-center group">
+<div class="w-full aspect-[3/4] overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Fresh Juice" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Freshly squeezed pomegranate juice in a clear glass, vibrant red color against a dark stone background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnLoFDZBIZJYYStbyzXeHpLI11BYhj_Snd_2ooNuSE4Zarz390hpHEUzmu6_Qx0VBGzOr9gvKJqVT5t9JmiuZxH_Z2N0lO7IcB4y1wMfOoKaYMzM4XQA_5vce78fSwVlBkWNMTqod4Y0MLUqLw2chshyQL8SsN0JdkDZmlRjVKheySYSMm648qSOI3DAcGHmQa-26FIlgHSO6yI9BSvvt122RxuYLwXniri2ewGSznpiJk4LCKHpeiJcNwHS-su6m5gqV7GlP_dbD0"/>
+</div>
+<h4 class="font-headline text-lg">Pomegranate Fizz</h4>
+<p class="text-primary text-sm">Rs. 650</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] w-full border-t border-[#e9c176]/10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-12 py-16 w-full">
+<div class="flex flex-col gap-4">
+<div class="text-xl font-bold text-[#e9c176]">The Last Tribe</div>
+<p class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 leading-relaxed">
+                    © 2024 The Last Tribe.<br/>Model Town, Lahore.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-headline text-primary uppercase text-xs tracking-widest font-bold">Follow Our Journey</h5>
+<div class="flex gap-6">
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://instagram.com/thelasttribe" target="_blank">Instagram</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://facebook.com/thelasttribe" target="_blank">Facebook</a>
+<a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60 hover:text-[#e9c176] transition-opacity" href="https://wa.me/923117770160" target="_blank">WhatsApp</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-headline text-primary uppercase text-xs tracking-widest font-bold">Contact</h5>
+<p class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60">reservations@thelasttribe.com</p>
+<p class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e5e2e1]/60">+92 (042) 111-TRIBE</p>
+</div>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.hasAttribute('onclick')) return;
+        let text = btn.innerText.trim().toLowerCase();
+        
+        if (text === 'add to order') {
+            btn.onclick = () => { alert('Item added to cart!'); window.location.href = 'order_online.html'; };
+        } else if (text === 'order feast') {
+            btn.onclick = () => { window.location.href = 'order_online.html'; };
+        } else if (text === 'get directions') {
+            btn.onclick = () => { alert('Opening Google Maps directions to The Last Tribe, Model Town, Lahore...'); };
+        } else if (text === 'details') {
+            btn.onclick = () => { alert('Showing more details for this item...'); };
+        } else if (text === 'delivery' || text === 'takeaway') {
+            btn.onclick = () => { alert(btn.innerText + ' option selected.'); };
+        } else if (text.match(/^[0-9]{2}:[0-9]{2}$/)) {
+            btn.classList.add('time-btn');
+            btn.onclick = () => {
+                document.querySelectorAll('.time-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'text-primary', 'bg-surface-container-high');
+                    b.classList.add('border-outline-variant/30');
+                });
+                btn.classList.remove('border-outline-variant/30');
+                btn.classList.add('border-primary', 'text-primary', 'bg-surface-container-high');
+            };
+        } else if (text === '+') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     span.innerText = parseInt(span.innerText) + 1;
+                 }
+            };
+        } else if (text === '-') {
+            btn.onclick = () => {
+                 let parent = btn.parentElement;
+                 let span = parent.querySelector('span');
+                 if(span && !span.classList.contains('material-symbols-outlined')) {
+                     let val = parseInt(span.innerText);
+                     if (val > 1) span.innerText = val - 1;
+                 }
+            };
+        } else if (text === 'arrow_forward' || btn.querySelector('.material-symbols-outlined')) {
+            if (btn.closest('footer')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Thanks for subscribing to our newsletter!'); };
+            } else if (btn.closest('.flex') &&  btn.querySelector('.material-symbols-outlined')) {
+               btn.onclick = (e) => { e.preventDefault(); alert('Action performed!'); };
+            }
+        } else if (btn.type === 'submit' || text === 'book table' || text === 'confirm reservation') {
+             btn.onclick = (e) => { e.preventDefault(); alert('Reservation Confirmed! We look forward to seeing you.'); };
+        } else if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(text)) {
+            btn.onclick = () => { 
+                document.querySelectorAll('button').forEach(b => {
+                    let t = b.innerText.trim().toLowerCase();
+                    if (['karahi', 'bbq special', 'tribal platters', 'sides & naan', 'desserts'].includes(t)) {
+                        b.classList.remove('border-b-2', 'border-primary', 'text-primary');
+                        b.classList.add('text-on-surface-variant');
+                    }
+                });
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('border-b-2', 'border-primary', 'text-primary');
+            };
+        }
+    });
+
+    document.querySelectorAll('a[href="#"]').forEach(a => {
+        a.onclick = (e) => { 
+            e.preventDefault(); 
+            let text = a.innerText.trim();
+            if(text) alert(text + ' link clicked!');
+        };
+    });
+});
+</script>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923117770160" target="_blank" class="fixed bottom-6 right-6 z-[100] bg-[#25D366] text-white w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_10px_30px_-5px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform cursor-pointer">
+    <svg class="w-8 h-8 pointer-events-none" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+</body></html>
